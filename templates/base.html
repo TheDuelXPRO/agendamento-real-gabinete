@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Real Gabinete Português de Leitura{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                Real Gabinete Português de Leitura
+                <span class="brand-sub">Visitas guiadas</span>
+            </a>
+            <nav>
+                <a href="{{ url_for('index') }}">Agendar</a>
+                <a href="{{ url_for('admin') }}">Administração</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="flash">{{ m }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Rua Luís de Camões, 30 — Centro, Rio de Janeiro · Seg a Sex, 10h às 17h</p>
+        <p class="footer-note">Projeto Supervisionado de Extensão — Engenharia de Software</p>
+    </footer>
+</body>
+</html>
