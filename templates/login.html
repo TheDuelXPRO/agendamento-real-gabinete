@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login — Administração{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+    <h1>Administração</h1>
+    <p class="resumo">Acesso restrito à equipe do Real Gabinete.</p>
+
+    <form method="post">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" name="usuario" required autofocus>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" required>
+
+        <button type="submit" class="btn">Entrar</button>
+        <a href="{{ url_for('index') }}" class="voltar">Voltar</a>
+    </form>
+</section>
+{% endblock %}
