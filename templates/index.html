@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Agendar visita — Real Gabinete{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Agende sua visita guiada</h1>
+    <p>Conheça uma das bibliotecas mais belas do mundo, acompanhado por um guia.
+       Escolha um dos horários disponíveis abaixo.</p>
+</section>
+
+<section class="horarios">
+    {% if horarios %}
+        {% for h in horarios %}
+        <article class="card {% if h.vagas <= 0 %}esgotado{% endif %}">
+            <div class="card-data">
+                <span class="dia">{{ h.data }}</span>
+                <span class="hora">{{ h.hora }}</span>
+            </div>
+            <div class="card-info">
+                {% if h.vagas > 0 %}
+                    <span class="vagas">{{ h.vagas }} vagas disponíveis</span>
+                    <a href="{{ url_for('agendar', horario_id=h.id) }}" class="btn">Agendar</a>
+                {% else %}
+                    <span class="vagas">Esgotado</span>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <p class="vazio">Nenhum horário disponível no momento.</p>
+    {% endif %}
+</section>
+{% endblock %}
